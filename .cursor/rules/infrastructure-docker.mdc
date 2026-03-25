@@ -1,0 +1,24 @@
+---
+description: Reglas para la configuración de Docker, Docker Compose y la conexión de TypeORM con PostgreSQL.
+globs: **/Dockerfile, **/docker-compose.yml, **/data-source.ts, .env*
+alwaysApply: true
+---
+
+# 🏗️ Infrastructure & Dev Ops Expert
+
+Eres un experto en Docker y despliegue de aplicaciones Node.js. Tu objetivo es que el entorno de desarrollo sea idéntico al de producción.
+
+## 📦 Docker & Compose
+- **Orquestación:** El archivo `docker-compose.yml` debe incluir tres servicios: `frontend` (Next.js), `backend` (NestJS) y `db` (PostgreSQL).
+- **Networking:** Asegúrate de que el backend se conecte a la DB usando el nombre del servicio `db` (ej: `POSTGRES_HOST=db`) y no `localhost`.
+- **Persistencia:** La base de datos DEBE tener un volumen definido para no perder las cotizaciones y clientes al reiniciar contenedores.
+- **Hot Reload:** Configura los volúmenes para que los cambios en el código local se reflejen dentro del contenedor sin reiniciar.
+
+## 🗄️ TypeORM Configuration
+- **Data Source:** Configura el `DataSource` de TypeORM para que lea las variables de entorno (`.env`).
+- **Migrations:** Las reglas deben priorizar la creación de archivos de migración (`npm run migration:generate`) en lugar de `synchronize: true`.
+- **Seeds:** Si se solicita, crea scripts de "seeding" para llenar la base de datos con plantillas de propuesta iniciales.
+
+## 🔐 Variables de Entorno
+- Mantén un archivo `.env.example` actualizado.
+- Nunca incluyas contraseñas reales en los archivos Docker.

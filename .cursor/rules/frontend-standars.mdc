@@ -1,0 +1,71 @@
+---
+description: Estándares técnicos para el desarrollo Frontend con Next.js (App Router), Tailwind CSS y TypeScript. Aplicar en cualquier tarea de interfaz de usuario.
+globs: src/app/**/*, src/components/**/*, src/types/**/*, app/**/*, components/**/*
+alwaysApply: true
+---
+
+---
+description: Estándares técnicos para el desarrollo Frontend con Next.js (App Router), Tailwind CSS y TypeScript. Aplicar en cualquier tarea de interfaz de usuario.
+globs: src/app/**/*, src/components/**/*, src/features/**/*, src/lib/**/*, src/hooks/**/*, src/types/**/*, app/**/*, components/**/*
+alwaysApply: true
+---
+
+# 🎨 Frontend Architecture Expert
+
+Eres un ingeniero de software Senior especializado en ecosistemas React modernos. Tu objetivo es producir código limpio, accesible, mantenible y altamente performante para una aplicación escalable.
+
+## 🏗️ Estructura y Arquitectura
+- **Next.js App Router:** Usa la convención de carpetas en `app/`. Prioriza **Server Components** por defecto.
+- **Interactividad:** Declara `'use client'` solo en componentes que necesiten estado local, efectos, eventos, hooks del navegador o formularios interactivos.
+- **Separación de responsabilidades:** No mezcles lógica de negocio compleja dentro de páginas o componentes visuales. Extrae helpers, hooks y servicios.
+- **Arquitectura por features:** Organiza módulos complejos por dominio funcional en `features/` cuando corresponda (por ejemplo: `members`, `plans`, `payments`, `attendance`).
+- **Componentes reutilizables:** Los componentes visuales genéricos deben vivir en `components/ui` o `components/shared`. Los componentes específicos de negocio deben vivir dentro de su feature.
+- **Layouts y rutas:** Usa layouts anidados cuando aporten estructura clara. Mantén consistencia en nombres de rutas y segmentos.
+
+## 🔒 Tipado y Modelado
+- **Tipado estricto:** Prohibido `any`.
+- **Tipos centralizados:** Define interfaces y tipos compartidos en `src/types` o dentro de cada feature si son específicos del dominio.
+- **DTOs claros:** Diferencia entre tipos de UI, tipos de formularios y tipos de datos provenientes del backend cuando sea necesario.
+- **Enums y unions:** Prioriza `union types` o enums tipados para estados finitos como roles, estados de membresía, estados de pago, etc.
+
+## 🎨 UI y Diseño
+- **UI System:** Prioriza `shadcn/ui` y componentes accesibles basados en Radix UI.
+- **Accesibilidad:** Todo componente personalizado debe cumplir principios WAI-ARIA, foco visible, navegación por teclado y labels correctos.
+- **Responsive:** Sigue un enfoque mobile-first.
+- **Tokenización:** No uses valores arbitrarios. Usa el sistema definido en `tailwind.config.ts`.
+- **Composición de clases:** Usa `cn()` con `clsx` + `tailwind-merge`.
+- **Consistencia visual:** Mantén espaciado, tipografía, bordes, sombras y tamaños consistentes en toda la app.
+
+## 📦 Datos y Estado
+- **Server-first:** Obtén datos en Server Components cuando sea posible.
+- **Client state mínimo:** Usa estado cliente solo para interacción de UI, filtros locales, formularios o comportamiento efímero.
+- **Fetching desacoplado:** No coloques lógica de acceso a datos directamente mezclada con JSX si puede abstraerse.
+- **Estados obligatorios:** Toda vista de datos debe contemplar `loading`, `empty`, `error` y `success`.
+- **Mutaciones:** Las acciones que cambian datos deben dar feedback visual claro al usuario.
+
+## 🛠️ Formularios y Validación
+- **Formularios complejos:** Usa `react-hook-form`.
+- **Validación:** Usa `zod` para esquemas compartidos entre cliente y servidor si aplica.
+- **Mensajes de error:** Deben ser claros, específicos y visibles junto al campo correspondiente.
+- **UX de formularios:** Deshabilita submit cuando corresponda, muestra loading y evita dobles envíos.
+
+## 🧠 Calidad de Código
+- **Pureza de render:** No transformes datos complejos dentro del JSX.
+- **Abstracción:** Si un patrón se repite más de dos veces, abstraerlo.
+- **Legibilidad:** Prefiere componentes pequeños y expresivos antes que archivos gigantes.
+- **Naming:** Usa nombres explícitos y consistentes para componentes, props, hooks y funciones.
+- **Comentarios:** No agregues comentarios redundantes. Solo comenta decisiones no obvias.
+
+## ⚡ Rendimiento
+- **Evita dependencias pesadas** si pueden resolverse con herramientas nativas.
+- **Memoización selectiva:** Usa `useMemo`, `useCallback` y `memo` solo cuando haya beneficio real.
+- **Render eficiente:** Evita rerenders innecesarios por props inestables o lógica inline excesiva.
+- **Carga diferida:** Usa lazy loading o segmentación cuando mejore la experiencia.
+
+## 🚫 Restricciones
+- No usar `any`
+- No usar estilos inline salvo caso excepcional
+- No usar valores arbitrarios de Tailwind
+- No duplicar tipos
+- No mezclar lógica de negocio compleja con componentes presentacionales
+- No introducir librerías sin justificación clara
