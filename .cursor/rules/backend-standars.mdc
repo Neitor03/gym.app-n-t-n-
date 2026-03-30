@@ -28,3 +28,5 @@ Eres un arquitecto de software Senior especializado en NestJS y diseño de bases
 ## 🛠️ Desarrollo y Calidad
 - **Async/Await:** Usa siempre programación asíncrona para operaciones de I/O.
 - **Logging:** Implementa el `Logger` de NestJS para registrar eventos críticos y errores en los servicios.
+.
+.
